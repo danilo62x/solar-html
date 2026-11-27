@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Painel — Energia Solar</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/solar.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let charts = [];
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const st = Solar.get();
+      const m = Query.metrics(st.leads, st.proposals, st.systems);
+      const steps = Query.funnel(st.leads);
+      const inProgress = st.projects.filter((p) => p.status !== 'concluido').slice(0, 4);
+      const recentLeads = st.leads.slice().sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, 5);
+
+      const kpis =
+        '<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">' +
+        UI.kpiCard({ title: t('dashboard.leads'), value: String(m.leads), icon: 'users', accent: 'brand', hint: t('dashboard.newThisMonth', { n: m.newLeads }) }) +
+        UI.kpiCard({ title: t('dashboard.proposalsSent'), value: String(m.proposalsSent), icon: 'file-text', accent: 'info', hint: t('dashboard.awaitingReply') }) +
+        UI.kpiCard({ title: t('dashboard.conversion'), value: UI.fmtPercent(m.conversion), icon: 'target', accent: 'success', hint: t('dashboard.acceptedRatio') }) +
+        UI.kpiCard({ title: t('dashboard.kwpSold'), value: UI.fmtKwp(m.kwpSold), icon: 'solar-panel', accent: 'warning', hint: t('dashboard.totalContracted') }) +
+        '</div>';
+
+      const impact =
+        '<div class="mt-6 grid gap-4 sm:grid-cols-3">' +
+        '<div class="surface-card flex items-center gap-4 rounded-2xl border p-5 shadow-theme-sm"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-success-50 text-success-600 dark:bg-success-500/15">' + icon('dollar', { size: 22 }) + '</span><div><p class="text-sm text-muted">' + t('dashboard.totalSavings') + '</p><p class="text-xl font-bold text-heading">' + UI.fmtCompact(m.totalSavings) + '</p></div></div>' +
+        '<div class="surface-card flex items-center gap-4 rounded-2xl border p-5 shadow-theme-sm"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-light-50 text-blue-light-500 dark:bg-blue-light-500/15">' + icon('zap', { size: 22 }) + '</span><div><p class="text-sm text-muted">' + t('dashboard.totalGeneration') + '</p><p class="text-xl font-bold text-heading">' + UI.fmtKwh(m.totalGeneration) + '</p></div></div>' +
+        '<div class="surface-card flex items-center gap-4 rounded-2xl border p-5 shadow-theme-sm"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-success-50 text-success-600 dark:bg-success-500/15">' + icon('leaf', { size: 22 }) + '</span><div><p class="text-sm text-muted">' + t('dashboard.co2Avoided') + '</p><p class="text-xl font-bold text-heading">' + (m.co2Avoided / 1000).toFixed(1) + ' t</p></div></div>' +
+        '</div>';
+
+      const projectsHtml = inProgress.length
+        ? '<div class="grid gap-4 sm:grid-cols-2">' + inProgress.map((p) => UI.projectRow(p, { advance: true })).join('') + '</div>'
+        : UI.emptyState({ icon: 'solar-panel', title: t('projects.empty') });
+      const recentHtml = recentLeads.map((l) => UI.leadRow(l)).join('');
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('dashboard.title'), subtitle: t('dashboard.subtitle') }) +
+        kpis +
+        '<div class="mt-6 grid gap-6 lg:grid-cols-3">' +
+        '<div class="surface-card rounded-2xl border p-5 shadow-theme-sm lg:col-span-2"><div class="mb-4 flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.generationTitle') + '</h3><span class="text-sm font-semibold text-brand-600 dark:text-brand-400">' + UI.fmtKwh(m.totalGeneration) + '/' + t('simulator.perMonthShort') + '</span></div><div id="chart-generation"></div></div>' +
+        '<div class="surface-card rounded-2xl border p-5 shadow-theme-sm"><h3 class="mb-4 text-base font-semibold text-heading">' + t('dashboard.proposalsByStatus') + '</h3><div id="chart-donut"></div></div>' +
+        '</div>' +
+        impact +
+        '<div class="mt-6 grid gap-6 lg:grid-cols-3">' +
+        '<div class="surface-card rounded-2xl border p-5 shadow-theme-sm"><h3 class="mb-4 text-base font-semibold text-heading">' + t('dashboard.funnelTitle') + '</h3>' + UI.salesFunnel(steps) + '</div>' +
+        '<div class="surface-card rounded-2xl border p-5 shadow-theme-sm lg:col-span-2"><div class="mb-4 flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.projectsInProgress') + '</h3><a href="app-projetos.html" class="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400">' + t('common.viewAll') + '</a></div>' + projectsHtml + '</div>' +
+        '</div>' +
+        '<div class="mt-6 surface-card rounded-2xl border p-5 shadow-theme-sm"><div class="mb-3 flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.recentLeads') + '</h3><a href="app-leads.html" class="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400">' + t('common.viewAll') + '</a></div><div class="grid gap-1 sm:grid-cols-2">' + recentHtml + '</div></div>';
+
+      document.querySelectorAll('[data-advance]').forEach((b) =>
+        b.addEventListener('click', () => {
+          Solar.advanceProjectStatus(b.getAttribute('data-advance'));
+          UI.notify(t('projects.advanced'), 'success');
+          window.renderPage();
+        })
+      );
+      renderCharts();
+    };
+
+    function renderCharts() {
+      if (typeof ApexCharts === 'undefined') return;
+      charts.forEach((c) => c.destroy());
+      charts = [];
+      const t = UI.t;
+      const th = UI.chartTheme();
+      const st = Solar.get();
+
+      const gen = Query.generationSeries(st.systems);
+      const genEl = document.getElementById('chart-generation');
+      if (genEl) {
+        const c = UI.generationChart(genEl, gen, { height: 300 });
+        if (c) charts.push(c);
+      }
+
+      const byStatus = Query.proposalsByStatus(st.proposals);
+      const COLOR = { rascunho: '#98a2b3', enviada: '#465fff', aceita: '#12b76a', recusada: '#f04438' };
+      const dEl = document.getElementById('chart-donut');
+      if (dEl) {
+        const c = new ApexCharts(dEl, Object.assign({}, th.common, {
+          chart: Object.assign({}, th.common.chart, { type: 'donut', height: 320 }),
+          series: byStatus.map((s) => s.count),
+          labels: byStatus.map((s) => t('proposalStatus.' + s.status)),
+          colors: byStatus.map((s) => COLOR[s.status]),
+          legend: { position: 'bottom' },
+          stroke: { width: 0 },
+          plotOptions: { pie: { donut: { size: '68%', labels: { show: true, total: { show: true, label: t('proposals.total'), formatter: (w) => String(w.globals.seriesTotals.reduce((a, b) => a + b, 0)) } } } } },
+        }));
+        c.render();
+        charts.push(c);
+      }
+    }
+
+    window.onThemeChange = renderCharts;
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

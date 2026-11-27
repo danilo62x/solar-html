@@ -1,0 +1,444 @@
+{
+  "brand": "SolarTech",
+  "common": {
+    "search": "Search",
+    "noResults": "No results found",
+    "previous": "Previous",
+    "next": "Next",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create",
+    "edit": "Edit",
+    "details": "Details",
+    "viewAll": "View all",
+    "yes": "Yes",
+    "no": "No",
+    "theme": "Theme",
+    "showing": "Showing {{from}}–{{to}} of {{total}}"
+  },
+  "nav": {
+    "simulator": "Simulator",
+    "howItWorks": "How it works",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Sign in",
+    "dashboard": "Dashboard",
+    "simulateFree": "Simulate free"
+  },
+  "appNav": {
+    "overview": "Overview",
+    "commercial": "Commercial",
+    "operations": "Operations",
+    "preferences": "Preferences",
+    "dashboard": "Dashboard",
+    "leads": "Leads",
+    "proposals": "Proposals",
+    "clients": "Clients",
+    "projects": "Projects",
+    "monitoring": "Monitoring",
+    "settings": "Settings",
+    "collapse": "Collapse menu",
+    "logout": "Log out",
+    "searchPlaceholder": "Search leads, proposals...",
+    "notifications": "Notifications",
+    "proTitle": "Live generation",
+    "proDesc": "Track your plants in real time",
+    "viewMonitoring": "View monitoring"
+  },
+  "notifications": {
+    "newLead": "New lead: {{name}}",
+    "accepted": "Proposal accepted by {{name}}",
+    "install": "Installation scheduled — {{name}}"
+  },
+  "cookie": {
+    "title": "We use cookies",
+    "desc": "We use cookies to improve your experience.",
+    "policy": "Privacy policy",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Access your integrator dashboard",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Start managing your solar sales",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name / Company",
+    "namePh": "Your company",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "loginCta": "Sign in",
+    "loggingIn": "Signing in...",
+    "loginError": "Invalid email or password",
+    "loginSuccess": "Signed in successfully",
+    "registerCta": "Create account",
+    "registerSuccess": "Account created successfully",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "demoTitle": "Demo account",
+    "demoHint": "Any email/password also works."
+  },
+  "landing": {
+    "hero": {
+      "badge": "Clean and affordable energy",
+      "title": "Save up to 95% on your power bill with solar energy",
+      "subtitle": "Simulate your savings in seconds, get a tailored proposal and track your plant's generation in real time.",
+      "ctaPrimary": "Simulate savings",
+      "ctaSecondary": "How it works",
+      "statPlants": "plants installed",
+      "statPower": "installed power",
+      "statSaved": "saved by customers",
+      "simTitle": "Quick simulator",
+      "simSubtitle": "Drag your monthly power bill"
+    },
+    "benefits": {
+      "title": "Why go solar?",
+      "subtitle": "Benefits that pay off the investment and boost your property value.",
+      "savings": { "title": "Instant savings", "desc": "Drastically cut your power bill from the first month." },
+      "clean": { "title": "Clean energy", "desc": "Reduce your carbon footprint with 100% renewable energy." },
+      "valorization": { "title": "Value boost", "desc": "Solar-powered properties appreciate up to 10%." },
+      "warranty": { "title": "Long warranty", "desc": "Panels with up to 25 years generation warranty." }
+    },
+    "steps": {
+      "title": "From simulator to generation",
+      "subtitle": "A simple, transparent process from start to finish.",
+      "simulate": { "title": "Simulate", "desc": "Enter your power bill and see the estimated savings." },
+      "proposal": { "title": "Get a proposal", "desc": "A tailored project with power, equipment and payback." },
+      "install": { "title": "Installation", "desc": "Certified technicians install your system." },
+      "monitor": { "title": "Monitor", "desc": "Track generation and savings in real time." }
+    },
+    "testimonials": {
+      "title": "People already saving with us",
+      "t1": "My bill dropped from R$720 to under R$80. The payback was faster than I expected!",
+      "t2": "Flawless service and quick installation. I track everything from the monitoring dashboard.",
+      "t3": "An investment that pays for itself. I recommend it to anyone who wants real savings."
+    },
+    "cta": {
+      "title": "Ready to save?",
+      "subtitle": "Run the free simulation and find out how much you can save with solar energy.",
+      "button": "Simulate now"
+    },
+    "footer": {
+      "tagline": "Complete photovoltaic solar energy solutions for homes and businesses.",
+      "legal": "Registered company — Tax ID 12.345.678/0001-90",
+      "rights": "All rights reserved.",
+      "privacy": "Privacy",
+      "docs": "Documentation",
+      "help": "Help"
+    }
+  },
+  "simulator": {
+    "billLabel": "Monthly power bill",
+    "cityLabel": "City",
+    "cityPlaceholder": "Your city",
+    "roofLabel": "Roof type",
+    "projection": "Financial projection",
+    "over25y": "over 25 years",
+    "monthlySaving": "Monthly saving",
+    "payback": "Payback",
+    "suggestedSize": "Suggested size",
+    "generation": "Estimated generation",
+    "panelsCount": "{{n}} panels",
+    "perMonth": "per month",
+    "perMonthShort": "mo",
+    "saving25y": "25-year saving",
+    "co2PerYear": "{{kg}} kg of CO₂ avoided per year",
+    "cumulativeSaving": "Cumulative saving",
+    "yearsShort": "y",
+    "becomeClient": "I want a proposal"
+  },
+  "simulatorPage": {
+    "badge": "Free simulation",
+    "title": "Simulate your savings with solar energy",
+    "subtitle": "Adjust the data below and see in real time how much you can save.",
+    "disclaimer": "Estimated values. The final proposal considers a technical site assessment.",
+    "requestProposal": "Request proposal"
+  },
+  "howItWorks": {
+    "title": "How solar energy works",
+    "subtitle": "Understand every step, from simulation to monitoring.",
+    "step": "Step {{n}}",
+    "steps": {
+      "simulate": { "title": "Simulation", "desc": "You enter your power bill and get an estimate of savings, power and payback." },
+      "proposal": { "title": "Custom proposal", "desc": "Our team builds a project with equipment, investment and return." },
+      "homologation": { "title": "Homologation", "desc": "We handle all the paperwork with the power utility." },
+      "install": { "title": "Installation", "desc": "Certified crew installs the panels and inverter safely." },
+      "monitor": { "title": "Monitoring", "desc": "Track generation, savings and performance on the platform." }
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "payback": { "q": "How long until the investment pays off?", "a": "On average between 3 and 5 years, depending on consumption and regional sunlight." },
+      "maintenance": { "q": "Does the system need maintenance?", "a": "Maintenance is minimal — basically periodic cleaning of the panels." },
+      "cloudy": { "q": "Does it work on cloudy days?", "a": "Yes. Generation is reduced, but the system keeps producing energy." },
+      "lifespan": { "q": "What is the panels' lifespan?", "a": "Panels last over 25 years, with a generation warranty." },
+      "finance": { "q": "Can it be financed?", "a": "Yes, we work with several financing and installment options." },
+      "night": { "q": "Where does power come from at night?", "a": "At night you use the grid and offset it with the credits generated during the day." }
+    },
+    "cta": "Simulate my savings"
+  },
+  "about": {
+    "title": "About SolarTech",
+    "subtitle": "Bringing affordable solar energy across Brazil.",
+    "mission": "Our mission is to democratize access to solar energy, making it simple, transparent and affordable for everyone.",
+    "story": "Since 2014 we've installed over 2,400 plants, totaling 38 MWp of power and millions in savings for our customers.",
+    "stats": {
+      "plants": "plants installed",
+      "installed": "installed power",
+      "experience": "of experience",
+      "satisfaction": "satisfaction"
+    },
+    "values": {
+      "sustainability": { "title": "Sustainability", "desc": "Committed to a future powered by clean energy." },
+      "trust": { "title": "Trust", "desc": "Full transparency at every project stage." },
+      "excellence": { "title": "Excellence", "desc": "Top-tier equipment and certified crew." }
+    }
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Ask your questions or request a site visit.",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "sent": "Message sent! We'll be in touch soon.",
+    "form": {
+      "name": "Your name",
+      "email": "Your email",
+      "phone": "Phone (optional)",
+      "message": "Your message",
+      "submit": "Send message",
+      "sentBtn": "Sent!"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Commercial and generation overview",
+    "leads": "Leads",
+    "proposalsSent": "Proposals sent",
+    "conversion": "Conversion rate",
+    "kwpSold": "kWp sold",
+    "newThisMonth": "{{n}} new this month",
+    "awaitingReply": "Awaiting reply",
+    "acceptedRatio": "Accepted / sent",
+    "totalContracted": "Total contracted",
+    "generationTitle": "Total generation over period",
+    "proposalsByStatus": "Proposals by status",
+    "totalSavings": "Savings generated",
+    "totalGeneration": "Monthly generation",
+    "co2Avoided": "CO₂ avoided",
+    "funnelTitle": "Sales funnel",
+    "projectsInProgress": "Projects in progress",
+    "recentLeads": "Recent leads"
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Track and qualify your prospects",
+    "new": "New lead",
+    "name": "Name",
+    "city": "City",
+    "bill": "Power bill",
+    "origin": "Origin",
+    "createdAt": "Created",
+    "status": "Status",
+    "pipelineView": "Pipeline",
+    "tableView": "Table",
+    "emptyStage": "No leads in this stage"
+  },
+  "leadStatus": {
+    "novo": "New",
+    "contatado": "Contacted",
+    "proposta": "Proposal",
+    "fechado": "Closed",
+    "perdido": "Lost"
+  },
+  "leadDetail": {
+    "title": "Lead details",
+    "createdAt": "Created on",
+    "moveTo": "Move to stage",
+    "statusUpdated": "Status updated",
+    "createProposal": "Create proposal",
+    "createdProposal": "Proposal created"
+  },
+  "leadForm": {
+    "newTitle": "New lead",
+    "newSubtitle": "Register a prospect",
+    "name": "Full name",
+    "namePh": "e.g. Marina Almeida",
+    "email": "Email",
+    "phone": "Phone",
+    "bill": "Power bill (R$)",
+    "city": "City",
+    "state": "State",
+    "roof": "Roof",
+    "origin": "Origin",
+    "note": "Note",
+    "notePh": "Notes about the lead...",
+    "submit": "Register lead",
+    "created": "Lead registered successfully"
+  },
+  "origin": {
+    "site": "Website",
+    "indicacao": "Referral",
+    "anuncio": "Ad",
+    "feira": "Fair / event",
+    "whatsapp": "WhatsApp"
+  },
+  "roof": {
+    "ceramico": "Ceramic tile",
+    "metalico": "Metal",
+    "laje": "Slab",
+    "fibrocimento": "Fiber cement",
+    "solo": "Ground"
+  },
+  "proposals": {
+    "title": "Proposals",
+    "subtitle": "Create and manage commercial proposals",
+    "new": "New proposal",
+    "total": "Total",
+    "size": "Size",
+    "panels": "panels",
+    "investment": "Investment",
+    "monthlySaving": "Saving/mo",
+    "annualSaving": "Saving/yr",
+    "payback": "Payback",
+    "generation": "Generation",
+    "empty": "No proposals found",
+    "emptyDesc": "Create your first proposal from a lead."
+  },
+  "proposalStatus": {
+    "rascunho": "Draft",
+    "enviada": "Sent",
+    "aceita": "Accepted",
+    "recusada": "Declined"
+  },
+  "proposalDetail": {
+    "title": "Proposal details",
+    "createdAt": "Created on",
+    "setStatus": "Set status",
+    "statusUpdated": "Status updated"
+  },
+  "proposalForm": {
+    "newTitle": "New proposal",
+    "newSubtitle": "Define power, equipment and savings",
+    "editTitle": "Edit proposal",
+    "editSubtitle": "Adjust the proposal data",
+    "client": "Client",
+    "city": "City",
+    "kwp": "Power (kWp)",
+    "panels": "Number of panels",
+    "panelModel": "Panel model",
+    "inverter": "Inverter",
+    "investment": "Investment (R$)",
+    "monthlySaving": "Monthly saving (R$)",
+    "generation": "Generation (kWh/mo)",
+    "payback": "Payback (months)",
+    "status": "Status",
+    "recalc": "Recalculate",
+    "created": "Proposal created successfully",
+    "updated": "Proposal updated"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Track ongoing installations",
+    "advance": "Advance stage",
+    "advanced": "Stage advanced",
+    "empty": "No projects found",
+    "detailTitle": "Project details",
+    "timeline": "Timeline",
+    "start": "Start",
+    "end": "Completion"
+  },
+  "projectStatus": {
+    "homologacao": "Homologation",
+    "instalacao": "Installation",
+    "concluido": "Completed"
+  },
+  "projectTimeline": {
+    "homologacao": "Paperwork with the power utility",
+    "instalacao": "Panel and inverter assembly",
+    "concluido": "System active and generating"
+  },
+  "monitoring": {
+    "title": "Monitoring",
+    "subtitle": "Generation, performance and impact of plants",
+    "plants": "Plants",
+    "installedPower": "Installed power",
+    "monthlyGen": "Monthly generation",
+    "avgPerformance": "Avg. performance",
+    "plantList": "Monitored plants",
+    "generation": "Generation",
+    "performance": "Performance",
+    "today": "Today",
+    "thisMonth": "This month",
+    "accumulated": "Accumulated generation",
+    "savingsAccum": "Accumulated savings",
+    "co2Avoided": "CO₂ avoided",
+    "treesEquiv": "≈ {{n}} trees planted",
+    "onlineSince": "Online since {{date}}",
+    "empty": "No monitored plants"
+  },
+  "clients": {
+    "title": "Clients",
+    "subtitle": "Customer base with completed installations",
+    "name": "Name",
+    "city": "City",
+    "phone": "Phone",
+    "since": "Customer since",
+    "viewSheet": "View sheet",
+    "sheetTitle": "Customer sheet",
+    "proposals": "Proposals",
+    "noProposals": "No linked proposals",
+    "project": "Project",
+    "generation": "Generation"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile, company and preferences",
+    "name": "Name",
+    "email": "Email",
+    "companyName": "Legal name",
+    "cnpj": "Tax ID",
+    "kind": "Type",
+    "brand": "Brand",
+    "model": "Model",
+    "power": "Power",
+    "darkMode": "Dark mode",
+    "darkModeDesc": "Toggle the interface theme",
+    "saved": "Changes saved",
+    "tabs": {
+      "profile": "Profile",
+      "company": "Company",
+      "equipment": "Equipment",
+      "notifications": "Notifications"
+    },
+    "notif": {
+      "newLeads": "New leads",
+      "proposalAccepted": "Proposal accepted",
+      "installUpdates": "Installation updates",
+      "monthlyReport": "Monthly generation report"
+    }
+  },
+  "equipment": {
+    "painel": "Panel",
+    "inversor": "Inverter"
+  },
+  "filters": {
+    "searchLeads": "Search by name, city...",
+    "searchProposals": "Search by client, city...",
+    "allStatus": "All statuses",
+    "allOrigins": "All origins",
+    "clear": "Clear"
+  },
+  "form": {
+    "required": "Required field",
+    "min": "Minimum of {{n}} characters",
+    "number": "Enter a valid number",
+    "positive": "Must be greater than zero",
+    "email": "Invalid email",
+    "choose": "Select..."
+  },
+  "notFound": {
+    "message": "The page you're looking for doesn't exist or was moved.",
+    "back": "Back to home"
+  }
+}

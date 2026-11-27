@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Simulador — Energia Solar</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/solar.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    function leadFormFields(t, defaults) {
+      defaults = defaults || {};
+      const ROOFS = Data.ROOFS, ORIGINS = Data.ORIGINS;
+      const inp = 'focus-ring h-11 w-full rounded-lg border border-themed bg-transparent px-3 text-sm text-body';
+      return '<form id="lead-form" class="space-y-4">' +
+        '<div class="grid gap-4 sm:grid-cols-2"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.name') + '</label><input name="name" required minlength="3" placeholder="' + t('leadForm.namePh') + '" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.email') + '</label><input name="email" type="email" required placeholder="email@exemplo.com" class="' + inp + '"/></div></div>' +
+        '<div class="grid gap-4 sm:grid-cols-2"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.phone') + '</label><input name="phone" required placeholder="(11) 99999-9999" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.bill') + '</label><input name="bill" type="number" required value="' + (defaults.bill || 450) + '" class="' + inp + '"/></div></div>' +
+        '<div class="grid gap-4 sm:grid-cols-3"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.city') + '</label><input name="city" required value="' + ((defaults.city || '').replace(/"/g, '&quot;')) + '" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.state') + '</label><input name="state" placeholder="SP" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.roof') + '</label><select name="roof" class="' + inp + '">' + ROOFS.map((r) => '<option value="' + r + '" ' + (r === (defaults.roof || 'ceramico') ? 'selected' : '') + '>' + t('roof.' + r) + '</option>').join('') + '</select></div></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.origin') + '</label><select name="origin" class="' + inp + '">' + ORIGINS.map((o) => '<option value="' + o + '" ' + (o === (defaults.origin || 'site') ? 'selected' : '') + '>' + t('origin.' + o) + '</option>').join('') + '</select></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.note') + '</label><input name="note" placeholder="' + t('leadForm.notePh') + '" class="' + inp + '"/></div>' +
+        '<div class="flex items-center justify-end gap-2 border-t border-themed pt-4"><button type="button" data-modal-close class="focus-ring rounded-lg border border-themed px-4 py-2 text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + t('common.cancel') + '</button>' +
+        '<button type="submit" class="focus-ring rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600">' + t('leadForm.submit') + '</button></div></form>';
+    }
+
+    function bindLeadForm(t, origin) {
+      const form = document.getElementById('lead-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        if (!fd.get('name') || String(fd.get('name')).trim().length < 3 || !fd.get('email') || !fd.get('phone') || !fd.get('city')) return;
+        Solar.addLead({
+          name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'),
+          city: fd.get('city'), state: fd.get('state'), bill: Number(fd.get('bill')),
+          roof: fd.get('roof'), origin: fd.get('origin') || origin, note: fd.get('note'),
+        });
+        UI.closeModal('lead-modal');
+        UI.notify(t('leadForm.created'), 'success');
+      });
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const inputs = Sim.getInputs();
+
+      const head =
+        '<div class="mx-auto max-w-2xl text-center"><span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">' + icon('sliders', { size: 15 }) + ' ' + t('simulatorPage.badge') + '</span>' +
+        '<h1 class="mt-4 text-title-sm font-bold text-heading">' + t('simulatorPage.title') + '</h1><p class="mt-3 text-muted">' + t('simulatorPage.subtitle') + '</p></div>';
+
+      const card =
+        '<div class="surface-card mt-10 rounded-3xl border p-6 shadow-theme-lg md:p-8"><div id="so-sim-root"></div>' +
+        '<div class="mt-8 flex flex-col items-center gap-3 border-t border-themed pt-6 sm:flex-row sm:justify-between"><p class="text-sm text-muted">' + t('simulatorPage.disclaimer') + '</p>' +
+        '<button type="button" id="request-proposal" class="focus-ring inline-flex h-12 items-center gap-2 rounded-xl bg-brand-500 px-6 text-sm font-semibold text-white transition hover:bg-brand-600">' + icon('send', { size: 18 }) + ' ' + t('simulatorPage.requestProposal') + '</button></div></div>';
+
+      document.getElementById('so-main').innerHTML =
+        '<div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">' + head + card +
+        UI.modal('lead-modal', { size: 'lg', title: t('leadForm.newTitle'), subtitle: t('leadForm.newSubtitle'), body: leadFormFields(t, { bill: inputs.bill, city: inputs.city, roof: inputs.roof, origin: 'site' }) }) +
+        '</div>';
+
+      UI.mountSimulator({ variant: 'full', showCta: false });
+      document.getElementById('request-proposal').addEventListener('click', () => {
+        UI.openModal('lead-modal');
+        bindLeadForm(t, 'site');
+      });
+    };
+
+    window.onThemeChange = function () {
+      if (document.getElementById('sim-chart')) UI.renderSimChart(window.__simVariant || 'full');
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

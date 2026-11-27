@@ -1,0 +1,444 @@
+{
+  "brand": "SolarTech",
+  "common": {
+    "search": "Buscar",
+    "noResults": "No se encontraron resultados",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "create": "Crear",
+    "edit": "Editar",
+    "details": "Detalles",
+    "viewAll": "Ver todo",
+    "yes": "Sí",
+    "no": "No",
+    "theme": "Tema",
+    "showing": "Mostrando {{from}}–{{to}} de {{total}}"
+  },
+  "nav": {
+    "simulator": "Simulador",
+    "howItWorks": "Cómo funciona",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "login": "Entrar",
+    "dashboard": "Panel",
+    "simulateFree": "Simula gratis"
+  },
+  "appNav": {
+    "overview": "Resumen",
+    "commercial": "Comercial",
+    "operations": "Operaciones",
+    "preferences": "Preferencias",
+    "dashboard": "Panel",
+    "leads": "Leads",
+    "proposals": "Propuestas",
+    "clients": "Clientes",
+    "projects": "Proyectos",
+    "monitoring": "Monitoreo",
+    "settings": "Configuración",
+    "collapse": "Contraer menú",
+    "logout": "Salir",
+    "searchPlaceholder": "Buscar leads, propuestas...",
+    "notifications": "Notificaciones",
+    "proTitle": "Generación en vivo",
+    "proDesc": "Sigue tus plantas en tiempo real",
+    "viewMonitoring": "Ver monitoreo"
+  },
+  "notifications": {
+    "newLead": "Nuevo lead: {{name}}",
+    "accepted": "Propuesta aceptada por {{name}}",
+    "install": "Instalación programada — {{name}}"
+  },
+  "cookie": {
+    "title": "Usamos cookies",
+    "desc": "Usamos cookies para mejorar tu experiencia.",
+    "policy": "Política de privacidad",
+    "accept": "Aceptar",
+    "decline": "Rechazar"
+  },
+  "auth": {
+    "loginTitle": "Bienvenido de nuevo",
+    "loginSubtitle": "Accede al panel de tu integradora",
+    "registerTitle": "Crea tu cuenta",
+    "registerSubtitle": "Empieza a gestionar tus ventas solares",
+    "email": "Correo",
+    "password": "Contraseña",
+    "name": "Nombre / Empresa",
+    "namePh": "Tu empresa",
+    "remember": "Recordarme",
+    "forgot": "¿Olvidaste la contraseña?",
+    "loginCta": "Entrar",
+    "loggingIn": "Entrando...",
+    "loginError": "Correo o contraseña inválidos",
+    "loginSuccess": "Sesión iniciada con éxito",
+    "registerCta": "Crear cuenta",
+    "registerSuccess": "Cuenta creada con éxito",
+    "noAccount": "¿Aún no tienes cuenta?",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "demoTitle": "Cuenta demo",
+    "demoHint": "Cualquier correo/contraseña también funciona."
+  },
+  "landing": {
+    "hero": {
+      "badge": "Energía limpia y económica",
+      "title": "Ahorra hasta un 95% en tu factura de luz con energía solar",
+      "subtitle": "Simula tu ahorro en segundos, recibe una propuesta a medida y sigue la generación de tu planta en tiempo real.",
+      "ctaPrimary": "Simular ahorro",
+      "ctaSecondary": "Cómo funciona",
+      "statPlants": "plantas instaladas",
+      "statPower": "potencia instalada",
+      "statSaved": "ahorrados por los clientes",
+      "simTitle": "Simulador rápido",
+      "simSubtitle": "Arrastra tu factura mensual"
+    },
+    "benefits": {
+      "title": "¿Por qué pasarte al solar?",
+      "subtitle": "Ventajas que amortizan la inversión y revalorizan tu inmueble.",
+      "savings": { "title": "Ahorro inmediato", "desc": "Reduce drásticamente tu factura desde el primer mes." },
+      "clean": { "title": "Energía limpia", "desc": "Reduce tu huella de carbono con energía 100% renovable." },
+      "valorization": { "title": "Revalorización", "desc": "Los inmuebles con solar se revalorizan hasta un 10%." },
+      "warranty": { "title": "Garantía larga", "desc": "Paneles con hasta 25 años de garantía de generación." }
+    },
+    "steps": {
+      "title": "Del simulador a la generación",
+      "subtitle": "Un proceso simple y transparente de principio a fin.",
+      "simulate": { "title": "Simula", "desc": "Indica tu factura y ve el ahorro estimado." },
+      "proposal": { "title": "Recibe la propuesta", "desc": "Un proyecto a medida con potencia, equipos y payback." },
+      "install": { "title": "Instalación", "desc": "Un equipo técnico certificado instala tu sistema." },
+      "monitor": { "title": "Monitorea", "desc": "Sigue la generación y el ahorro en tiempo real." }
+    },
+    "testimonials": {
+      "title": "Quienes ya ahorran con nosotros",
+      "t1": "Mi factura bajó de R$720 a menos de R$80. ¡El payback fue más rápido de lo que imaginaba!",
+      "t2": "Atención impecable e instalación rápida. Sigo todo desde el panel de monitoreo.",
+      "t3": "Una inversión que se paga sola. La recomiendo a quien quiera ahorrar de verdad."
+    },
+    "cta": {
+      "title": "¿Listo para ahorrar?",
+      "subtitle": "Haz la simulación gratuita y descubre cuánto puedes ahorrar con energía solar.",
+      "button": "Simular ahora"
+    },
+    "footer": {
+      "tagline": "Soluciones completas de energía solar fotovoltaica para hogares y empresas.",
+      "legal": "Empresa registrada — CNPJ 12.345.678/0001-90",
+      "rights": "Todos los derechos reservados.",
+      "privacy": "Privacidad",
+      "docs": "Documentación",
+      "help": "Ayuda"
+    }
+  },
+  "simulator": {
+    "billLabel": "Factura de luz mensual",
+    "cityLabel": "Ciudad",
+    "cityPlaceholder": "Tu ciudad",
+    "roofLabel": "Tipo de techo",
+    "projection": "Proyección financiera",
+    "over25y": "en 25 años",
+    "monthlySaving": "Ahorro mensual",
+    "payback": "Retorno (payback)",
+    "suggestedSize": "Potencia sugerida",
+    "generation": "Generación estimada",
+    "panelsCount": "{{n}} paneles",
+    "perMonth": "por mes",
+    "perMonthShort": "mes",
+    "saving25y": "Ahorro en 25 años",
+    "co2PerYear": "{{kg}} kg de CO₂ evitados al año",
+    "cumulativeSaving": "Ahorro acumulado",
+    "yearsShort": "a",
+    "becomeClient": "Quiero una propuesta"
+  },
+  "simulatorPage": {
+    "badge": "Simulación gratuita",
+    "title": "Simula tu ahorro con energía solar",
+    "subtitle": "Ajusta los datos y ve en tiempo real cuánto puedes ahorrar.",
+    "disclaimer": "Valores estimados. La propuesta final considera un análisis técnico del lugar.",
+    "requestProposal": "Solicitar propuesta"
+  },
+  "howItWorks": {
+    "title": "Cómo funciona la energía solar",
+    "subtitle": "Entiende cada etapa, de la simulación al monitoreo.",
+    "step": "Etapa {{n}}",
+    "steps": {
+      "simulate": { "title": "Simulación", "desc": "Indicas tu factura y recibes una estimación de ahorro, potencia y payback." },
+      "proposal": { "title": "Propuesta personalizada", "desc": "Nuestro equipo crea un proyecto con equipos, inversión y retorno." },
+      "homologation": { "title": "Homologación", "desc": "Gestionamos toda la documentación con la distribuidora de energía." },
+      "install": { "title": "Instalación", "desc": "Un equipo certificado instala los paneles y el inversor con seguridad." },
+      "monitor": { "title": "Monitoreo", "desc": "Sigue la generación, el ahorro y el rendimiento en la plataforma." }
+    },
+    "faqTitle": "Preguntas frecuentes",
+    "faq": {
+      "payback": { "q": "¿En cuánto tiempo se paga la inversión?", "a": "En promedio entre 3 y 5 años, según el consumo y la radiación solar de la región." },
+      "maintenance": { "q": "¿El sistema necesita mantenimiento?", "a": "El mantenimiento es mínimo — básicamente la limpieza periódica de los paneles." },
+      "cloudy": { "q": "¿Funciona en días nublados?", "a": "Sí. La generación se reduce, pero el sistema sigue produciendo energía." },
+      "lifespan": { "q": "¿Cuál es la vida útil de los paneles?", "a": "Los paneles superan los 25 años de vida útil, con garantía de generación." },
+      "finance": { "q": "¿Se puede financiar?", "a": "Sí, trabajamos con varias líneas de financiación y pagos a plazos." },
+      "night": { "q": "¿De dónde viene la energía por la noche?", "a": "Por la noche usas la red y la compensas con los créditos generados durante el día." }
+    },
+    "cta": "Simular mi ahorro"
+  },
+  "about": {
+    "title": "Acerca de SolarTech",
+    "subtitle": "Llevando energía solar accesible por todo Brasil.",
+    "mission": "Nuestra misión es democratizar el acceso a la energía solar, haciéndola simple, transparente y accesible para todos.",
+    "story": "Desde 2014 hemos instalado más de 2.400 plantas, sumando 38 MWp de potencia y millones en ahorro para nuestros clientes.",
+    "stats": {
+      "plants": "plantas instaladas",
+      "installed": "potencia instalada",
+      "experience": "de experiencia",
+      "satisfaction": "de satisfacción"
+    },
+    "values": {
+      "sustainability": { "title": "Sostenibilidad", "desc": "Comprometidos con un futuro de energía limpia." },
+      "trust": { "title": "Confianza", "desc": "Transparencia total en cada etapa del proyecto." },
+      "excellence": { "title": "Excelencia", "desc": "Equipos de primera línea y equipo certificado." }
+    }
+  },
+  "contact": {
+    "title": "Habla con nosotros",
+    "subtitle": "Resuelve tus dudas o solicita una visita técnica.",
+    "phone": "Teléfono",
+    "email": "Correo",
+    "address": "Dirección",
+    "sent": "¡Mensaje enviado! Pronto nos pondremos en contacto.",
+    "form": {
+      "name": "Tu nombre",
+      "email": "Tu correo",
+      "phone": "Teléfono (opcional)",
+      "message": "Tu mensaje",
+      "submit": "Enviar mensaje",
+      "sentBtn": "¡Enviado!"
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "subtitle": "Resumen comercial y de generación",
+    "leads": "Leads",
+    "proposalsSent": "Propuestas enviadas",
+    "conversion": "Tasa de conversión",
+    "kwpSold": "kWp vendidos",
+    "newThisMonth": "{{n}} nuevos este mes",
+    "awaitingReply": "Esperando respuesta",
+    "acceptedRatio": "Aceptadas / enviadas",
+    "totalContracted": "Total contratado",
+    "generationTitle": "Generación total por período",
+    "proposalsByStatus": "Propuestas por estado",
+    "totalSavings": "Ahorro generado",
+    "totalGeneration": "Generación del mes",
+    "co2Avoided": "CO₂ evitado",
+    "funnelTitle": "Embudo de ventas",
+    "projectsInProgress": "Proyectos en curso",
+    "recentLeads": "Leads recientes"
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Sigue y califica a tus prospectos",
+    "new": "Nuevo lead",
+    "name": "Nombre",
+    "city": "Ciudad",
+    "bill": "Factura de luz",
+    "origin": "Origen",
+    "createdAt": "Registro",
+    "status": "Estado",
+    "pipelineView": "Pipeline",
+    "tableView": "Tabla",
+    "emptyStage": "Ningún lead en esta etapa"
+  },
+  "leadStatus": {
+    "novo": "Nuevo",
+    "contatado": "Contactado",
+    "proposta": "Propuesta",
+    "fechado": "Cerrado",
+    "perdido": "Perdido"
+  },
+  "leadDetail": {
+    "title": "Detalles del lead",
+    "createdAt": "Registrado el",
+    "moveTo": "Mover a etapa",
+    "statusUpdated": "Estado actualizado",
+    "createProposal": "Crear propuesta",
+    "createdProposal": "Propuesta creada"
+  },
+  "leadForm": {
+    "newTitle": "Nuevo lead",
+    "newSubtitle": "Registra un prospecto",
+    "name": "Nombre completo",
+    "namePh": "Ej: Marina Almeida",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "bill": "Factura de luz (R$)",
+    "city": "Ciudad",
+    "state": "Estado",
+    "roof": "Techo",
+    "origin": "Origen",
+    "note": "Observación",
+    "notePh": "Notas sobre el lead...",
+    "submit": "Registrar lead",
+    "created": "Lead registrado con éxito"
+  },
+  "origin": {
+    "site": "Sitio web",
+    "indicacao": "Referido",
+    "anuncio": "Anuncio",
+    "feira": "Feria / evento",
+    "whatsapp": "WhatsApp"
+  },
+  "roof": {
+    "ceramico": "Cerámico",
+    "metalico": "Metálico",
+    "laje": "Losa",
+    "fibrocimento": "Fibrocemento",
+    "solo": "Suelo"
+  },
+  "proposals": {
+    "title": "Propuestas",
+    "subtitle": "Crea y gestiona propuestas comerciales",
+    "new": "Nueva propuesta",
+    "total": "Total",
+    "size": "Potencia",
+    "panels": "paneles",
+    "investment": "Inversión",
+    "monthlySaving": "Ahorro/mes",
+    "annualSaving": "Ahorro/año",
+    "payback": "Payback",
+    "generation": "Generación",
+    "empty": "No se encontraron propuestas",
+    "emptyDesc": "Crea tu primera propuesta a partir de un lead."
+  },
+  "proposalStatus": {
+    "rascunho": "Borrador",
+    "enviada": "Enviada",
+    "aceita": "Aceptada",
+    "recusada": "Rechazada"
+  },
+  "proposalDetail": {
+    "title": "Detalles de la propuesta",
+    "createdAt": "Creada el",
+    "setStatus": "Definir estado",
+    "statusUpdated": "Estado actualizado"
+  },
+  "proposalForm": {
+    "newTitle": "Nueva propuesta",
+    "newSubtitle": "Define potencia, equipos y ahorro",
+    "editTitle": "Editar propuesta",
+    "editSubtitle": "Ajusta los datos de la propuesta",
+    "client": "Cliente",
+    "city": "Ciudad",
+    "kwp": "Potencia (kWp)",
+    "panels": "Nº de paneles",
+    "panelModel": "Modelo del panel",
+    "inverter": "Inversor",
+    "investment": "Inversión (R$)",
+    "monthlySaving": "Ahorro mensual (R$)",
+    "generation": "Generación (kWh/mes)",
+    "payback": "Payback (meses)",
+    "status": "Estado",
+    "recalc": "Recalcular",
+    "created": "Propuesta creada con éxito",
+    "updated": "Propuesta actualizada"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "subtitle": "Sigue las instalaciones en curso",
+    "advance": "Avanzar etapa",
+    "advanced": "Etapa avanzada",
+    "empty": "No se encontraron proyectos",
+    "detailTitle": "Detalles del proyecto",
+    "timeline": "Línea de tiempo",
+    "start": "Inicio",
+    "end": "Finalización"
+  },
+  "projectStatus": {
+    "homologacao": "Homologación",
+    "instalacao": "Instalación",
+    "concluido": "Completado"
+  },
+  "projectTimeline": {
+    "homologacao": "Documentación con la distribuidora",
+    "instalacao": "Montaje de paneles e inversor",
+    "concluido": "Sistema activo y generando"
+  },
+  "monitoring": {
+    "title": "Monitoreo",
+    "subtitle": "Generación, rendimiento e impacto de las plantas",
+    "plants": "Plantas",
+    "installedPower": "Potencia instalada",
+    "monthlyGen": "Generación del mes",
+    "avgPerformance": "Rendimiento medio",
+    "plantList": "Plantas monitoreadas",
+    "generation": "Generación",
+    "performance": "Rendimiento",
+    "today": "Hoy",
+    "thisMonth": "Este mes",
+    "accumulated": "Generación acumulada",
+    "savingsAccum": "Ahorro acumulado",
+    "co2Avoided": "CO₂ evitado",
+    "treesEquiv": "≈ {{n}} árboles plantados",
+    "onlineSince": "Activa desde {{date}}",
+    "empty": "Ninguna planta monitoreada"
+  },
+  "clients": {
+    "title": "Clientes",
+    "subtitle": "Base de clientes con instalaciones completadas",
+    "name": "Nombre",
+    "city": "Ciudad",
+    "phone": "Teléfono",
+    "since": "Cliente desde",
+    "viewSheet": "Ver ficha",
+    "sheetTitle": "Ficha del cliente",
+    "proposals": "Propuestas",
+    "noProposals": "Ninguna propuesta vinculada",
+    "project": "Proyecto",
+    "generation": "Generación"
+  },
+  "settings": {
+    "title": "Configuración",
+    "subtitle": "Gestiona tu perfil, empresa y preferencias",
+    "name": "Nombre",
+    "email": "Correo",
+    "companyName": "Razón social",
+    "cnpj": "CNPJ",
+    "kind": "Tipo",
+    "brand": "Marca",
+    "model": "Modelo",
+    "power": "Potencia",
+    "darkMode": "Modo oscuro",
+    "darkModeDesc": "Alterna el tema de la interfaz",
+    "saved": "Cambios guardados",
+    "tabs": {
+      "profile": "Perfil",
+      "company": "Empresa",
+      "equipment": "Equipos",
+      "notifications": "Notificaciones"
+    },
+    "notif": {
+      "newLeads": "Nuevos leads",
+      "proposalAccepted": "Propuesta aceptada",
+      "installUpdates": "Actualizaciones de instalación",
+      "monthlyReport": "Informe mensual de generación"
+    }
+  },
+  "equipment": {
+    "painel": "Panel",
+    "inversor": "Inversor"
+  },
+  "filters": {
+    "searchLeads": "Buscar por nombre, ciudad...",
+    "searchProposals": "Buscar por cliente, ciudad...",
+    "allStatus": "Todos los estados",
+    "allOrigins": "Todos los orígenes",
+    "clear": "Limpiar"
+  },
+  "form": {
+    "required": "Campo obligatorio",
+    "min": "Mínimo de {{n}} caracteres",
+    "number": "Ingresa un número válido",
+    "positive": "Debe ser mayor que cero",
+    "email": "Correo inválido",
+    "choose": "Selecciona..."
+  },
+  "notFound": {
+    "message": "La página que buscas no existe o fue movida.",
+    "back": "Volver al inicio"
+  }
+}

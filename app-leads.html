@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Leads — Energia Solar</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/solar.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let activeTab = 0;
+    let selectedLead = null;
+
+    window.onTabChange = function (i) {
+      activeTab = i;
+      window.renderPage();
+    };
+
+    // ---------- shared form builders ----------
+    function leadFormFields(t, defaults) {
+      defaults = defaults || {};
+      const ROOFS = Data.ROOFS, ORIGINS = Data.ORIGINS;
+      const inp = 'focus-ring h-11 w-full rounded-lg border border-themed bg-transparent px-3 text-sm text-body';
+      return '<form id="lead-form" class="space-y-4">' +
+        '<div class="grid gap-4 sm:grid-cols-2"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.name') + '</label><input name="name" required minlength="3" placeholder="' + t('leadForm.namePh') + '" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.email') + '</label><input name="email" type="email" required placeholder="email@exemplo.com" class="' + inp + '"/></div></div>' +
+        '<div class="grid gap-4 sm:grid-cols-2"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.phone') + '</label><input name="phone" required placeholder="(11) 99999-9999" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.bill') + '</label><input name="bill" type="number" required value="' + (defaults.bill || 450) + '" class="' + inp + '"/></div></div>' +
+        '<div class="grid gap-4 sm:grid-cols-3"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.city') + '</label><input name="city" required class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.state') + '</label><input name="state" placeholder="SP" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.roof') + '</label><select name="roof" class="' + inp + '">' + ROOFS.map((r) => '<option value="' + r + '">' + t('roof.' + r) + '</option>').join('') + '</select></div></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.origin') + '</label><select name="origin" class="' + inp + '">' + ORIGINS.map((o) => '<option value="' + o + '" ' + (o === (defaults.origin || 'indicacao') ? 'selected' : '') + '>' + t('origin.' + o) + '</option>').join('') + '</select></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('leadForm.note') + '</label><input name="note" placeholder="' + t('leadForm.notePh') + '" class="' + inp + '"/></div>' +
+        '<div class="flex items-center justify-end gap-2 border-t border-themed pt-4"><button type="button" data-modal-close class="focus-ring rounded-lg border border-themed px-4 py-2 text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + t('common.cancel') + '</button>' +
+        '<button type="submit" class="focus-ring rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600">' + t('leadForm.submit') + '</button></div></form>';
+    }
+
+    function proposalFormFields(t, lead) {
+      const seed = lead ? Data.simulate(lead.bill) : { kwp: 5, panels: 9, investment: 21000, monthlySaving: 400, annualSaving: 4800, paybackMonths: 52, generation: 540 };
+      const panels = Data.PANELS, inverters = Data.INVERTERS;
+      const inp = 'focus-ring h-11 w-full rounded-lg border border-themed bg-transparent px-3 text-sm text-body';
+      const field = (name, label, type, value, attrs) =>
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + label + '</label><input name="' + name + '" type="' + (type || 'text') + '" value="' + value + '" ' + (attrs || '') + ' class="' + inp + '"/></div>';
+      return '<form id="proposal-form" class="space-y-4">' +
+        '<div class="grid gap-4 sm:grid-cols-2">' + field('client', t('proposalForm.client'), 'text', (lead ? lead.name : '').replace(/"/g, '&quot;'), 'required') + field('city', t('proposalForm.city'), 'text', (lead ? lead.city : '').replace(/"/g, '&quot;'), 'required') + '</div>' +
+        '<div class="grid gap-4 sm:grid-cols-3"><div class="sm:col-span-2">' + field('kwp', t('proposalForm.kwp'), 'number', seed.kwp, 'step="0.1" required') + '</div><div class="flex items-end"><button type="button" id="prop-recalc" class="focus-ring inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-themed text-sm font-medium text-brand-600 transition hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-500/10">' + UI.icon('refresh-cw', { size: 15 }) + ' ' + t('proposalForm.recalc') + '</button></div></div>' +
+        '<div class="grid gap-4 sm:grid-cols-2">' + field('panels', t('proposalForm.panels'), 'number', seed.panels, 'required') + field('generation', t('proposalForm.generation'), 'number', seed.generation) + '</div>' +
+        '<div class="grid gap-4 sm:grid-cols-2"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('proposalForm.panelModel') + '</label><select name="panelModel" class="' + inp + '">' + panels.map((p) => '<option value="' + p.brand + ' ' + p.model + '">' + p.brand + ' ' + p.model + '</option>').join('') + '</select></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('proposalForm.inverter') + '</label><select name="inverter" class="' + inp + '">' + inverters.map((i) => '<option value="' + i.brand + ' ' + i.model + '">' + i.brand + ' ' + i.model + '</option>').join('') + '</select></div></div>' +
+        '<div class="grid gap-4 sm:grid-cols-2">' + field('investment', t('proposalForm.investment'), 'number', seed.investment, 'required') + field('monthlySaving', t('proposalForm.monthlySaving'), 'number', seed.monthlySaving, 'required') + '</div>' +
+        '<div class="grid gap-4 sm:grid-cols-2">' + field('paybackMonths', t('proposalForm.payback'), 'number', seed.paybackMonths) +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('proposalForm.status') + '</label><select name="status" class="' + inp + '">' + Data.PROPOSAL_STATUSES.map((s) => '<option value="' + s + '">' + t('proposalStatus.' + s) + '</option>').join('') + '</select></div></div>' +
+        '<input type="hidden" name="annualSaving" value="' + seed.annualSaving + '"/>' +
+        '<div class="flex items-center justify-end gap-2 border-t border-themed pt-4"><button type="button" data-modal-close class="focus-ring rounded-lg border border-themed px-4 py-2 text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + t('common.cancel') + '</button>' +
+        '<button type="submit" class="focus-ring rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600">' + t('common.create') + '</button></div></form>';
+    }
+
+    function bindProposalForm(t, lead) {
+      const form = document.getElementById('proposal-form');
+      if (!form) return;
+      const recalc = document.getElementById('prop-recalc');
+      if (recalc) recalc.addEventListener('click', () => {
+        const kwp = Number(form.kwp.value) || 0;
+        const generation = Math.round(kwp * Data.KWH_PER_KWP_MONTH);
+        const investment = Math.round(kwp * 4200);
+        const monthlySaving = Math.round(generation * 0.92);
+        form.generation.value = generation;
+        form.investment.value = investment;
+        form.monthlySaving.value = monthlySaving;
+        form.annualSaving.value = monthlySaving * 12;
+        form.paybackMonths.value = monthlySaving > 0 ? Math.round(investment / monthlySaving) : 0;
+        form.panels.value = Math.max(1, Math.round((kwp * 1000) / 550));
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        if (!fd.get('client') || !fd.get('city')) return;
+        Solar.createProposal({
+          leadId: lead ? lead.id : '', client: fd.get('client'), city: fd.get('city'),
+          kwp: Number(fd.get('kwp')), panels: Number(fd.get('panels')),
+          panelModel: fd.get('panelModel'), inverter: fd.get('inverter'),
+          investment: Number(fd.get('investment')), monthlySaving: Number(fd.get('monthlySaving')),
+          annualSaving: Number(fd.get('monthlySaving')) * 12, paybackMonths: Number(fd.get('paybackMonths')),
+          generation: Number(fd.get('generation')), status: fd.get('status'),
+        });
+        UI.closeModal('proposal-modal');
+        UI.notify(t('proposalForm.created'), 'success');
+        window.renderPage();
+      });
+    }
+
+    // ---------- page ----------
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const st = Solar.get();
+      const filters = st.leadFilters;
+      const filtered = Query.filterLeads(st.leads, filters);
+      const grouped = Query.leadsByStage(filtered);
+
+      const pipeline =
+        '<div class="flex gap-4 overflow-x-auto pb-4">' +
+        Data.LEAD_STAGES.map((stage) => {
+          const list = grouped[stage.id] || [];
+          const cards = list.length
+            ? list.map((lead) =>
+                '<button type="button" data-lead="' + lead.id + '" class="rounded-xl border border-themed p-3 text-left transition hover:border-brand-300 hover:shadow-theme-sm"><p class="text-sm font-medium text-heading">' + lead.name + '</p><p class="text-xs text-muted">' + lead.city + '/' + lead.state + '</p><p class="mt-1.5 text-sm font-semibold text-brand-600 dark:text-brand-400">' + UI.fmt(lead.bill) + '</p></button>'
+              ).join('')
+            : '<div class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-themed py-6 text-xs text-muted">' + t('leads.emptyStage') + '</div>';
+          return '<div class="surface-card flex w-72 shrink-0 flex-col rounded-2xl border p-3"><div class="mb-3 flex items-center justify-between"><div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full" style="background-color:' + stage.color + '"></span><span class="text-sm font-semibold text-heading">' + t('leadStatus.' + stage.id) + '</span></div><span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-muted dark:bg-gray-800">' + list.length + '</span></div><div class="flex flex-1 flex-col gap-2 overflow-y-auto no-scrollbar" style="min-height:80px">' + cards + '</div></div>';
+        }).join('') +
+        '</div>';
+
+      const tableRows = filtered.map((l) => [
+        '<div><p class="font-medium text-heading">' + l.name + '</p><p class="text-xs text-muted">' + l.email + '</p></div>',
+        l.city + '/' + l.state,
+        UI.fmt(l.bill),
+        t('origin.' + l.origin),
+        UI.fmtDate(l.createdAt),
+        UI.statusPill('lead', l.status),
+        '<button type="button" data-lead="' + l.id + '" class="focus-ring rounded-lg border border-themed px-2.5 py-1 text-xs font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + t('common.details') + '</button>',
+      ]);
+      const table = UI.dataTable({
+        columns: [{ header: t('leads.name') }, { header: t('leads.city') }, { header: t('leads.bill') }, { header: t('leads.origin') }, { header: t('leads.createdAt') }, { header: t('leads.status') }, { header: '' }],
+        rows: tableRows,
+      });
+
+      const filterBar = UI.filterBar({
+        search: filters.query,
+        searchPlaceholder: t('filters.searchLeads'),
+        selects: [
+          { key: 'status', value: filters.status, options: [{ value: '', label: t('filters.allStatus') }].concat(Data.LEAD_STAGES.map((s) => ({ value: s.id, label: t('leadStatus.' + s.id) }))) },
+          { key: 'origin', value: filters.origin, options: [{ value: '', label: t('filters.allOrigins') }].concat(Data.ORIGINS.map((o) => ({ value: o, label: t('origin.' + o) }))) },
+        ],
+      });
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({
+          title: t('leads.title'),
+          subtitle: t('leads.subtitle'),
+          crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('appNav.leads') }],
+          action: '<button type="button" id="new-lead" class="focus-ring inline-flex h-10 items-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-medium text-white transition hover:bg-brand-600">' + icon('plus', { size: 16 }) + ' ' + t('leads.new') + '</button>',
+        }) +
+        '<div class="mb-4">' + filterBar + '</div>' +
+        UI.tabs([{ label: t('leads.pipelineView'), icon: 'layers', content: pipeline }, { label: t('leads.tableView'), icon: 'list-checks', content: table }], activeTab) +
+        UI.drawer('lead-drawer', { title: t('leadDetail.title') }) +
+        UI.modal('lead-modal', { size: 'lg', title: t('leadForm.newTitle'), subtitle: t('leadForm.newSubtitle'), body: leadFormFields(t, { origin: 'indicacao' }) }) +
+        UI.modal('proposal-modal', { size: 'lg', title: t('proposalForm.newTitle'), subtitle: t('proposalForm.newSubtitle'), body: '<div id="proposal-modal-body"></div>' });
+
+      // wiring
+      document.querySelectorAll('[data-filter]').forEach((el) => {
+        const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(ev, () => {
+          Solar.setLeadFilters({ [el.getAttribute('data-filter')]: el.value });
+          window.renderPage();
+        });
+      });
+      const clear = document.querySelector('[data-filter-clear]');
+      if (clear) clear.addEventListener('click', () => { Solar.resetLeadFilters(); window.renderPage(); });
+
+      document.querySelectorAll('[data-lead]').forEach((b) =>
+        b.addEventListener('click', () => openLeadDrawer(b.getAttribute('data-lead')))
+      );
+
+      document.getElementById('new-lead').addEventListener('click', () => {
+        UI.openModal('lead-modal');
+        bindLeadForm(t);
+      });
+    };
+
+    function bindLeadForm(t) {
+      const form = document.getElementById('lead-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        if (!fd.get('name') || String(fd.get('name')).trim().length < 3 || !fd.get('email') || !fd.get('phone') || !fd.get('city')) return;
+        Solar.addLead({
+          name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), city: fd.get('city'),
+          state: fd.get('state'), bill: Number(fd.get('bill')), roof: fd.get('roof'), origin: fd.get('origin'), note: fd.get('note'),
+        });
+        UI.closeModal('lead-modal');
+        UI.notify(t('leadForm.created'), 'success');
+        window.renderPage();
+      });
+    }
+
+    function openLeadDrawer(id) {
+      const t = UI.t, icon = UI.icon;
+      const lead = Solar.get().leads.find((l) => l.id === id);
+      if (!lead) return;
+      selectedLead = lead;
+      const field = (label, value) => '<div class="flex items-center justify-between gap-4 border-b border-themed py-3 last:border-0"><span class="text-sm text-muted">' + label + '</span><span class="text-right text-sm font-medium text-heading">' + value + '</span></div>';
+      const stageBtns = Data.LEAD_STAGES.map((s) =>
+        '<button type="button" data-stage="' + s.id + '" ' + (s.id === lead.status ? 'disabled style="border-color:' + s.color + ';color:' + s.color + '"' : '') + ' class="focus-ring rounded-lg border border-themed px-3 py-1.5 text-xs font-medium text-body transition hover:bg-gray-50 disabled:opacity-40 dark:hover:bg-gray-800">' + t('leadStatus.' + s.id) + '</button>'
+      ).join('');
+      const body =
+        '<div class="space-y-5"><div class="text-center"><span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/15">' + icon('user', { size: 26 }) + '</span><p class="mt-3 text-lg font-semibold text-heading">' + lead.name + '</p><p class="text-sm text-muted">' + lead.city + '/' + lead.state + '</p><div class="mt-3 flex justify-center">' + UI.statusPill('lead', lead.status) + '</div></div>' +
+        '<div class="surface-card rounded-xl border p-4">' + field(t('leadForm.email'), lead.email) + field(t('leadForm.phone'), lead.phone) + field(t('leadForm.bill'), UI.fmt(lead.bill)) + field(t('leadForm.roof'), t('roof.' + lead.roof)) + field(t('leadForm.origin'), t('origin.' + lead.origin)) + field(t('leadDetail.createdAt'), UI.fmtDate(lead.createdAt)) + '</div>' +
+        (lead.note ? '<div class="rounded-xl border border-themed bg-gray-50 p-4 text-sm text-body dark:bg-gray-900/40"><p class="mb-1 text-xs font-medium text-muted">' + t('leadForm.note') + '</p>' + lead.note + '</div>' : '') +
+        '<div><p class="mb-2 text-xs font-medium text-muted">' + t('leadDetail.moveTo') + '</p><div class="flex flex-wrap gap-2">' + stageBtns + '</div></div>' +
+        '<button type="button" id="drawer-create-proposal" class="focus-ring inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 text-sm font-medium text-white transition hover:bg-brand-600">' + icon('file-text', { size: 18 }) + ' ' + t('leadDetail.createProposal') + '</button></div>';
+      document.querySelector('#lead-drawer [data-drawer-body]').innerHTML = body;
+      UI.openDrawer('lead-drawer');
+
+      document.querySelectorAll('#lead-drawer [data-stage]').forEach((b) =>
+        b.addEventListener('click', () => {
+          Solar.setLeadStatus(lead.id, b.getAttribute('data-stage'));
+          UI.notify(t('leadDetail.statusUpdated'), 'success');
+          UI.closeDrawer('lead-drawer');
+          window.renderPage();
+        })
+      );
+      document.getElementById('drawer-create-proposal').addEventListener('click', () => {
+        UI.closeDrawer('lead-drawer');
+        document.getElementById('proposal-modal-body').innerHTML = proposalFormFields(t, lead);
+        UI.openModal('proposal-modal');
+        bindProposalForm(t, lead);
+      });
+    }
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Projetos — Energia Solar</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/solar.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let statusFilter = '';
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const st = Solar.get();
+      const projects = st.projects;
+      const filtered = statusFilter ? projects.filter((p) => p.status === statusFilter) : projects;
+      const counts = {
+        homologacao: projects.filter((p) => p.status === 'homologacao').length,
+        instalacao: projects.filter((p) => p.status === 'instalacao').length,
+        concluido: projects.filter((p) => p.status === 'concluido').length,
+      };
+
+      const statusCards = Data.PROJECT_STATUSES.map((s) =>
+        '<button type="button" data-status-filter="' + s + '" class="surface-card flex items-center justify-between rounded-2xl border p-5 text-left shadow-theme-sm transition ' + (statusFilter === s ? 'border-brand-400 ring-1 ring-brand-300' : '') + '"><div><p class="text-sm text-muted">' + t('projectStatus.' + s) + '</p><p class="mt-1 text-2xl font-bold text-heading">' + counts[s] + '</p></div>' + UI.statusPill('project', s) + '</button>'
+      ).join('');
+
+      const grid = filtered.length
+        ? '<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">' + filtered.map((p) => '<div class="cursor-pointer" data-project="' + p.id + '">' + UI.projectRow(p, { advance: true }) + '</div>').join('') + '</div>'
+        : UI.emptyState({ icon: 'solar-panel', title: t('projects.empty') });
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({
+          title: t('projects.title'),
+          subtitle: t('projects.subtitle'),
+          crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('appNav.projects') }],
+        }) +
+        '<div class="mb-6 grid gap-4 sm:grid-cols-3">' + statusCards + '</div>' +
+        grid +
+        UI.drawer('project-drawer', { title: t('projects.detailTitle') });
+
+      document.querySelectorAll('[data-status-filter]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const s = b.getAttribute('data-status-filter');
+          statusFilter = statusFilter === s ? '' : s;
+          window.renderPage();
+        })
+      );
+
+      document.querySelectorAll('[data-advance]').forEach((b) =>
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          Solar.advanceProjectStatus(b.getAttribute('data-advance'));
+          UI.notify(t('projects.advanced'), 'success');
+          window.renderPage();
+        })
+      );
+      document.querySelectorAll('[data-project]').forEach((d) =>
+        d.addEventListener('click', (e) => {
+          if (e.target.closest('[data-advance]')) return;
+          openProjectDrawer(d.getAttribute('data-project'));
+        })
+      );
+    };
+
+    function openProjectDrawer(id) {
+      const t = UI.t;
+      const p = Solar.get().projects.find((x) => x.id === id);
+      if (!p) return;
+      const advanceBtn = p.status !== 'concluido'
+        ? '<button type="button" id="drawer-advance" class="focus-ring inline-flex h-11 w-full items-center justify-center rounded-lg bg-brand-500 text-sm font-medium text-white transition hover:bg-brand-600">' + t('projects.advance') + '</button>'
+        : '';
+      const body =
+        '<div class="space-y-6"><div><p class="text-lg font-semibold text-heading">' + p.client + '</p><p class="text-sm text-muted">' + p.city + ' · ' + UI.fmtKwp(p.kwp) + ' · ' + p.team + '</p></div>' +
+        '<div class="rounded-2xl border border-themed p-5"><p class="mb-4 text-sm font-medium text-heading">' + t('projects.timeline') + '</p>' + UI.projectTimeline(p.status, true) + '</div>' +
+        '<div class="surface-card rounded-xl border p-4 text-sm"><div class="flex justify-between border-b border-themed py-2"><span class="text-muted">' + t('projects.start') + '</span><span class="font-medium text-heading">' + UI.fmtDate(p.startDate) + '</span></div><div class="flex justify-between py-2"><span class="text-muted">' + t('projects.end') + '</span><span class="font-medium text-heading">' + UI.fmtDate(p.endDate) + '</span></div></div>' +
+        advanceBtn + '</div>';
+      document.querySelector('#project-drawer [data-drawer-body]').innerHTML = body;
+      UI.openDrawer('project-drawer');
+      const adv = document.getElementById('drawer-advance');
+      if (adv) adv.addEventListener('click', () => {
+        Solar.advanceProjectStatus(p.id);
+        UI.notify(t('projects.advanced'), 'success');
+        UI.closeDrawer('project-drawer');
+        window.renderPage();
+      });
+    }
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

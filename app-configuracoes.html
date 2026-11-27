@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Configurações — Energia Solar</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/solar.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let activeTab = 0;
+
+    window.onTabChange = function (i) {
+      activeTab = i;
+      window.renderPage();
+    };
+
+    function tabContents() {
+      const t = UI.t;
+      const user = Auth.getUser() || {};
+      const equipment = Solar.get().equipment;
+      const inp = 'focus-ring h-11 w-full rounded-lg border border-themed bg-transparent px-3.5 text-sm text-body';
+
+      const profile =
+        '<div class="surface-card max-w-xl space-y-4 rounded-2xl border p-6"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('settings.name') + '</label><input id="set-name" value="' + (user.name || '').replace(/"/g, '&quot;') + '" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('settings.email') + '</label><input id="set-email" value="' + (user.email || '').replace(/"/g, '&quot;') + '" class="' + inp + '"/></div>' +
+        '<button type="button" id="save-profile" class="focus-ring rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600">' + t('common.save') + '</button></div>';
+
+      const company =
+        '<div class="surface-card max-w-xl space-y-4 rounded-2xl border p-6"><div><label class="mb-2 block text-sm font-medium text-heading">' + t('settings.companyName') + '</label><input id="set-company" value="' + (user.company || '').replace(/"/g, '&quot;') + '" class="' + inp + '"/></div>' +
+        '<div><label class="mb-2 block text-sm font-medium text-heading">' + t('settings.cnpj') + '</label><input value="12.345.678/0001-90" class="' + inp + '"/></div>' +
+        '<button type="button" id="save-company" class="focus-ring rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600">' + t('common.save') + '</button></div>';
+
+      const equipRows = equipment.map((eq) =>
+        '<tr class="border-b border-themed last:border-0"><td class="px-5 py-3">' + UI.badge(t('equipment.' + eq.kind), eq.kind === 'painel' ? 'warning' : 'brand') + '</td><td class="px-5 py-3 text-body">' + eq.brand + '</td><td class="px-5 py-3 text-heading">' + eq.model + '</td><td class="px-5 py-3 text-body">' + (eq.kind === 'painel' ? eq.power + ' Wp' : eq.power + ' kW') + '</td></tr>'
+      ).join('');
+      const equip =
+        '<div class="surface-card overflow-hidden rounded-2xl border"><table class="w-full text-left text-sm"><thead><tr class="border-b border-themed text-muted"><th class="px-5 py-3 font-medium">' + t('settings.kind') + '</th><th class="px-5 py-3 font-medium">' + t('settings.brand') + '</th><th class="px-5 py-3 font-medium">' + t('settings.model') + '</th><th class="px-5 py-3 font-medium">' + t('settings.power') + '</th></tr></thead><tbody>' + equipRows + '</tbody></table></div>';
+
+      const dark = UIState.get().darkMode;
+      const notifRows = ['newLeads', 'proposalAccepted', 'installUpdates', 'monthlyReport'].map((k) =>
+        '<label class="flex items-center justify-between gap-4 border-t border-themed pt-4"><span class="text-sm text-body">' + t('settings.notif.' + k) + '</span><input type="checkbox" checked class="h-4 w-4 rounded border-themed accent-brand-500"/></label>'
+      ).join('');
+      const notifications =
+        '<div class="surface-card max-w-xl space-y-4 rounded-2xl border p-6"><label class="flex items-center justify-between gap-4"><span><span class="block text-sm font-medium text-heading">' + t('settings.darkMode') + '</span><span class="block text-xs text-muted">' + t('settings.darkModeDesc') + '</span></span>' +
+        '<button type="button" id="dark-toggle" class="relative h-6 w-11 rounded-full transition ' + (dark ? 'bg-brand-500' : 'bg-gray-300 dark:bg-gray-700') + '"><span class="absolute top-0.5 h-5 w-5 rounded-full bg-white transition ' + (dark ? 'left-[22px]' : 'left-0.5') + '"></span></button></label>' + notifRows + '</div>';
+
+      return [profile, company, equip, notifications];
+    }
+
+    window.renderPage = function () {
+      const t = UI.t;
+      const contents = tabContents();
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({
+          title: t('settings.title'),
+          subtitle: t('settings.subtitle'),
+          crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('appNav.settings') }],
+        }) +
+        UI.tabs([
+          { label: t('settings.tabs.profile'), icon: 'user', content: contents[0] },
+          { label: t('settings.tabs.company'), icon: 'building', content: contents[1] },
+          { label: t('settings.tabs.equipment'), icon: 'solar-panel', content: contents[2] },
+          { label: t('settings.tabs.notifications'), icon: 'bell', content: contents[3] },
+        ], activeTab);
+
+      const sp = document.getElementById('save-profile');
+      if (sp) sp.addEventListener('click', () => {
+        Auth.updateProfile({ name: document.getElementById('set-name').value, email: document.getElementById('set-email').value });
+        UI.notify(t('settings.saved'), 'success');
+      });
+      const sc = document.getElementById('save-company');
+      if (sc) sc.addEventListener('click', () => {
+        Auth.updateProfile({ company: document.getElementById('set-company').value });
+        UI.notify(t('settings.saved'), 'success');
+      });
+      const dt = document.getElementById('dark-toggle');
+      if (dt) dt.addEventListener('click', () => {
+        UIState.toggleDarkMode();
+        Layout.updateTopbar();
+        window.renderPage();
+      });
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

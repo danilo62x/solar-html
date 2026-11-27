@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Clientes — Energia Solar</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/solar.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    window.renderPage = function () {
+      const t = UI.t;
+      const clients = Solar.get().clients;
+
+      const rows = clients.map((c) => [
+        '<div><p class="font-medium text-heading">' + c.name + '</p><p class="text-xs text-muted">' + c.email + '</p></div>',
+        c.city + '/' + c.state,
+        c.phone,
+        UI.fmtDate(c.since),
+        '<button type="button" data-client="' + c.id + '" class="focus-ring rounded-lg border border-themed px-2.5 py-1 text-xs font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + t('clients.viewSheet') + '</button>',
+      ]);
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({
+          title: t('clients.title'),
+          subtitle: t('clients.subtitle'),
+          crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('appNav.clients') }],
+        }) +
+        UI.dataTable({
+          columns: [{ header: t('clients.name') }, { header: t('clients.city') }, { header: t('clients.phone') }, { header: t('clients.since') }, { header: '' }],
+          rows,
+        }) +
+        UI.drawer('client-drawer', { title: t('clients.sheetTitle'), width: 'max-w-lg' });
+
+      document.querySelectorAll('[data-client]').forEach((b) =>
+        b.addEventListener('click', () => openClientDrawer(b.getAttribute('data-client')))
+      );
+    };
+
+    function openClientDrawer(id) {
+      const t = UI.t, icon = UI.icon;
+      const st = Solar.get();
+      const client = st.clients.find((c) => c.id === id);
+      if (!client) return;
+      const clientProposals = st.proposals.filter((p) => p.leadId === client.leadId);
+      const clientProject = st.projects.find((p) => clientProposals.some((cp) => cp.id === p.proposalId));
+      const clientSystem = clientProject ? st.systems.find((s) => s.projectId === clientProject.id) : null;
+
+      const propHtml = clientProposals.length
+        ? clientProposals.map((p) => '<div class="surface-card flex items-center justify-between rounded-xl border p-3"><div><p class="text-sm font-medium text-heading">' + UI.fmtKwp(p.kwp) + '</p><p class="text-xs text-muted">' + UI.fmt(p.investment) + '</p></div>' + UI.statusPill('proposal', p.status) + '</div>').join('')
+        : '<p class="text-sm text-muted">' + t('clients.noProposals') + '</p>';
+
+      const projectSection = clientProject
+        ? '<section><p class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">' + t('clients.project') + '</p><div class="surface-card flex items-center justify-between rounded-xl border p-3"><div><p class="text-sm font-medium text-heading">' + clientProject.team + '</p><p class="text-xs text-muted">' + clientProject.progress + '%</p></div>' + UI.statusPill('project', clientProject.status) + '</div></section>'
+        : '';
+
+      const genSection = clientSystem
+        ? '<section><p class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">' + t('clients.generation') + '</p><div class="grid grid-cols-2 gap-3"><div class="rounded-xl bg-brand-50 p-4 dark:bg-brand-500/10"><p class="text-xs text-muted">' + t('monitoring.thisMonth') + '</p><p class="text-lg font-bold text-heading">' + UI.fmtKwh(clientSystem.monthlyKwh) + '</p></div><div class="rounded-xl bg-success-50 p-4 dark:bg-success-500/10"><p class="text-xs text-muted">' + t('monitoring.savingsAccum') + '</p><p class="text-lg font-bold text-heading">' + UI.fmt(clientSystem.savings) + '</p></div></div></section>'
+        : '';
+
+      const body =
+        '<div class="space-y-5"><div class="text-center"><span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/15">' + icon('user', { size: 26 }) + '</span><p class="mt-3 text-lg font-semibold text-heading">' + client.name + '</p><p class="text-sm text-muted">' + client.email + ' · ' + client.phone + '</p></div>' +
+        '<section><p class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">' + t('clients.proposals') + '</p><div class="space-y-2">' + propHtml + '</div></section>' +
+        projectSection + genSection + '</div>';
+      document.querySelector('#client-drawer [data-drawer-body]').innerHTML = body;
+      UI.openDrawer('client-drawer');
+    }
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

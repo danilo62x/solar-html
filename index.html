@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Energia Solar — Simulação &amp; Projetos</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/solar.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+
+      const BENEFITS = [
+        { icon: 'dollar', key: 'savings' },
+        { icon: 'leaf', key: 'clean' },
+        { icon: 'trending-up', key: 'valorization' },
+        { icon: 'shield-check', key: 'warranty' },
+      ];
+      const STEPS = [
+        { icon: 'sliders', key: 'simulate' },
+        { icon: 'file-text', key: 'proposal' },
+        { icon: 'solar-panel', key: 'install' },
+        { icon: 'gauge', key: 'monitor' },
+      ];
+      const TESTIMONIALS = [
+        { name: 'Marina Almeida', city: 'Campinas/SP', key: 't1' },
+        { name: 'Rafael Costa', city: 'Curitiba/PR', key: 't2' },
+        { name: 'Beatriz Oliveira', city: 'Goiânia/GO', key: 't3' },
+      ];
+
+      const heroStat = (value, label) =>
+        '<div><p class="text-2xl font-bold text-heading">' + value + '</p><p class="text-xs text-muted">' + label + '</p></div>';
+
+      const hero =
+        '<section class="relative overflow-hidden"><div class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-50 via-white to-warning-50/60 dark:from-gray-900 dark:via-gray-dark dark:to-gray-900"></div>' +
+        '<div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24 lg:px-8">' +
+        '<div><span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">' + icon('sun', { size: 15 }) + ' ' + t('landing.hero.badge') + '</span>' +
+        '<h1 class="mt-5 text-title-md font-bold leading-tight text-heading sm:text-title-lg">' + t('landing.hero.title') + '</h1>' +
+        '<p class="mt-5 max-w-lg text-lg text-muted">' + t('landing.hero.subtitle') + '</p>' +
+        '<div class="mt-8 flex flex-wrap gap-3"><a href="simulador.html" class="inline-flex h-12 items-center gap-2 rounded-xl bg-brand-500 px-6 text-sm font-semibold text-white shadow-theme-md transition hover:bg-brand-600">' + icon('sliders', { size: 18 }) + ' ' + t('landing.hero.ctaPrimary') + '</a>' +
+        '<a href="como-funciona.html" class="inline-flex h-12 items-center gap-2 rounded-xl border border-themed px-6 text-sm font-semibold text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + t('landing.hero.ctaSecondary') + '</a></div>' +
+        '<div class="mt-8 flex flex-wrap gap-6 text-sm text-muted">' + heroStat('+2.400', t('landing.hero.statPlants')) + heroStat('38 MWp', t('landing.hero.statPower')) + heroStat('R$ 14M', t('landing.hero.statSaved')) + '</div></div>' +
+        '<div class="surface-card rounded-3xl border p-6 shadow-theme-xl"><div class="mb-4 flex items-center gap-2"><span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 text-white">' + icon('zap', { size: 18 }) + '</span><div><p class="text-sm font-semibold text-heading">' + t('landing.hero.simTitle') + '</p><p class="text-xs text-muted">' + t('landing.hero.simSubtitle') + '</p></div></div>' +
+        '<div id="so-sim-root"></div></div>' +
+        '</div></section>';
+
+      const benefitCards = BENEFITS.map((b) =>
+        '<div class="surface-card rounded-2xl border p-6 shadow-theme-sm"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15">' + icon(b.icon, { size: 24 }) + '</span><h3 class="mt-4 text-base font-semibold text-heading">' + t('landing.benefits.' + b.key + '.title') + '</h3><p class="mt-2 text-sm text-muted">' + t('landing.benefits.' + b.key + '.desc') + '</p></div>'
+      ).join('');
+      const benefits = '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><h2 class="text-title-sm font-bold text-heading">' + t('landing.benefits.title') + '</h2><p class="mt-3 text-muted">' + t('landing.benefits.subtitle') + '</p></div><div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">' + benefitCards + '</div></section>';
+
+      const stepCards = STEPS.map((s, i) =>
+        '<div class="relative"><div class="surface-card rounded-2xl border p-6 shadow-theme-sm"><div class="flex items-center justify-between"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500 text-white">' + icon(s.icon, { size: 22 }) + '</span><span class="text-3xl font-bold text-gray-200 dark:text-gray-700">' + (i + 1) + '</span></div><h3 class="mt-4 text-base font-semibold text-heading">' + t('landing.steps.' + s.key + '.title') + '</h3><p class="mt-2 text-sm text-muted">' + t('landing.steps.' + s.key + '.desc') + '</p></div></div>'
+      ).join('');
+      const steps = '<section class="border-y border-themed bg-gray-50/60 dark:bg-gray-900/40"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><h2 class="text-title-sm font-bold text-heading">' + t('landing.steps.title') + '</h2><p class="mt-3 text-muted">' + t('landing.steps.subtitle') + '</p></div><div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">' + stepCards + '</div></div></section>';
+
+      const testimonialCards = TESTIMONIALS.map((tm) =>
+        '<figure class="surface-card rounded-2xl border p-6 shadow-theme-sm"><span class="text-brand-300">' + icon('quote', { size: 28 }) + '</span><blockquote class="mt-3 text-sm text-body">' + t('landing.testimonials.' + tm.key) + '</blockquote><figcaption class="mt-4 flex items-center gap-3 border-t border-themed pt-4"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/15">' + icon('user', { size: 18 }) + '</span><div><p class="text-sm font-semibold text-heading">' + tm.name + '</p><p class="text-xs text-muted">' + tm.city + '</p></div></figcaption></figure>'
+      ).join('');
+      const testimonials = '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><h2 class="text-title-sm font-bold text-heading">' + t('landing.testimonials.title') + '</h2></div><div class="mt-12 grid gap-6 lg:grid-cols-3">' + testimonialCards + '</div></section>';
+
+      const cta = '<section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"><div class="relative overflow-hidden rounded-3xl bg-brand-500 px-8 py-14 text-center text-white"><div class="absolute -top-16 -right-10 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div><h2 class="text-title-sm font-bold">' + t('landing.cta.title') + '</h2><p class="mx-auto mt-3 max-w-xl text-white/80">' + t('landing.cta.subtitle') + '</p><a href="simulador.html" class="mt-7 inline-flex h-12 items-center gap-2 rounded-xl bg-white px-7 text-sm font-semibold text-brand-600 transition hover:bg-gray-100">' + icon('sliders', { size: 18 }) + ' ' + t('landing.cta.button') + '</a></div></section>';
+
+      document.getElementById('so-main').innerHTML = hero + benefits + steps + testimonials + cta;
+      UI.mountSimulator({ variant: 'compact', showCta: true });
+    };
+
+    window.onThemeChange = function () {
+      if (document.getElementById('sim-chart')) UI.renderSimChart(window.__simVariant || 'compact');
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>
